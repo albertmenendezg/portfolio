@@ -23,7 +23,7 @@
     "whatIDo": "Qué hago",
     "backend": "Desarrollo Backend con Java, Node.js, Go y Python",
     "cloud": "Arquitectura Cloud en AWS y GCP",
-    "containers": "Contenedores y Orquestación (Docker, K8s)",
+    "containers": "Contenedores y Orquestación (Docker, Kubernetes)",
     "cicd": "Diseño e Implementación de Pipelines CI/CD",
     "iac": "Infraestructura como Código con Terraform",
     "agentic": "Desarrollo y Automatizaciones con IA Agéntica",
@@ -39,7 +39,7 @@
         "people-planner": {
           "name": "People Planner",
           "period": "Sep 2025 - Presente",
-          "description": "Planificador de empleados para Inditex, orientado a la gestión de necesidades, ausencias y tiendas. Participo como ingeniero backend en el equipo de People Planner.",
+          "description": "Planificador de empleados para Inditex, orientado a la gestión de necesidades, planificación diaria, ausencias y tiendas. Participo como ingeniero backend en el equipo de People Planner.",
           "tasks": [
             "Participé en el desarrollo y testing de funcionalidades backend dentro del equipo.",
             "Desarrollé microservicios con Spring Boot y Maven, orientados a eventos y síncronos.",
