@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useSyncExternalStore, ReactNode } from 'react'
 
 type Theme = 'light' | 'dark'
 
@@ -9,32 +9,52 @@ interface ThemeContextType {
   toggleTheme: () => void
 }
 
+const STORAGE_KEY = 'theme'
+const listeners = new Set<() => void>()
+
+function readTheme(): Theme {
+  const stored = localStorage.getItem(STORAGE_KEY)
+  return stored === 'light' || stored === 'dark' ? stored : 'dark'
+}
+
+function subscribe(callback: () => void) {
+  listeners.add(callback)
+
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY) callback()
+  }
+  window.addEventListener('storage', onStorage)
+
+  return () => {
+    listeners.delete(callback)
+    window.removeEventListener('storage', onStorage)
+  }
+}
+
+function getServerSnapshot(): Theme {
+  return 'dark'
+}
+
+function writeTheme(theme: Theme) {
+  localStorage.setItem(STORAGE_KEY, theme)
+  listeners.forEach(listener => listener())
+}
+
 const ThemeContext = createContext<ThemeContextType>({
   theme: 'dark',
   toggleTheme: () => {},
 })
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark')
+  const theme = useSyncExternalStore(subscribe, readTheme, getServerSnapshot)
 
-  useEffect(() => {
-    const stored = localStorage.getItem('theme') as Theme | null
-    if (stored === 'light' || stored === 'dark') {
-      setTheme(stored)
-    }
+  const toggleTheme = useCallback(() => {
+    writeTheme(readTheme() === 'dark' ? 'light' : 'dark')
   }, [])
 
   useEffect(() => {
-    const root = document.documentElement
-    if (theme === 'dark') {
-      root.classList.add('dark')
-    } else {
-      root.classList.remove('dark')
-    }
-    localStorage.setItem('theme', theme)
+    document.documentElement.classList.toggle('dark', theme === 'dark')
   }, [theme])
-
-  const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark')
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
