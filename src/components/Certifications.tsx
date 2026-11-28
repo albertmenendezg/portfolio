@@ -29,15 +29,15 @@ export default function Certifications() {
           {t("certifications.title")}
         </motion.h2>
 
-        <motion.p
+        <motion.h3
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-gray-600 dark:text-gray-400 text-center mb-12 text-lg max-w-2xl mx-auto"
+          className="text-gray-600 dark:text-gray-400 text-justify mb-12 text-lg max-w-2xl mx-auto font-normal"
         >
           {t("certifications.description")}
-        </motion.p>
+        </motion.h3>
 
         {Object.entries(grouped).map(([issuer, certs]) => (
           <div key={issuer} className="mb-12 last:mb-0 max-w-4xl mx-auto">

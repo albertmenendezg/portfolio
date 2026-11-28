@@ -21,6 +21,10 @@ export default function Contact() {
           {t("contact.title")}
         </motion.h2>
 
+        <motion.h3 className="text-gray-600 dark:text-gray-400 text-justify mb-12 text-lg max-w-2xl mx-auto font-normal">
+          {t("contact.description")}
+        </motion.h3>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -28,11 +32,7 @@ export default function Contact() {
           transition={{ duration: 0.5 }}
           className="max-w-5xl mx-auto"
         >
-          <p className="text-gray-600 dark:text-gray-400 text-center mb-12 text-lg">
-            {t("contact.description")}
-          </p>
-
-          <div className="grid md:grid-cols-3 gap-6">
+          <motion.div className="grid md:grid-cols-3 gap-6">
             <motion.a
               href={`mailto:${personalInfo.email}`}
               whileHover={{ scale: 1.02 }}
@@ -61,7 +61,7 @@ export default function Contact() {
               <p className="text-gray-500 dark:text-gray-400 text-sm">{t("contact.location")}</p>
               <p className="text-gray-900 dark:text-white">{t("hero.location")}</p>
             </motion.div>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>

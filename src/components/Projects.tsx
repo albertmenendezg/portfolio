@@ -21,15 +21,15 @@ export default function Projects() {
           {t("projects.title")}
         </motion.h2>
 
-        <motion.p
+        <motion.h3
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-gray-600 dark:text-gray-400 text-justify text-lg mb-12 max-w-2xl mx-auto"
+          className="text-gray-600 dark:text-gray-400 text-justify text-lg mb-12 max-w-2xl mx-auto font-normal"
         >
           {t("projects.description")}
-        </motion.p>
+        </motion.h3>
 
         <div className="grid gap-8 max-w-4xl mx-auto">
           {projects.map((project, index) => (
@@ -45,7 +45,7 @@ export default function Projects() {
                 {t(project.nameKey)}
               </h3>
 
-              <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+              <p className="text-gray-600 dark:text-gray-400 text-justify mb-6 leading-relaxed">
                 {t(project.descriptionKey)}
               </p>
 
